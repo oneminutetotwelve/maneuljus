@@ -5,6 +5,7 @@ const types = {
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/runners.png': ['runners.png', 'image/png'],
   '/runner_c.png': ['runner_c.png', 'image/png'],
+  '/cry-faces.webp': ['cry-faces.webp', 'image/webp'],
 };
 const assets = {};
 for (const [url, [path, type]] of Object.entries(types)) {

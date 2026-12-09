@@ -59,17 +59,23 @@ function shot(person) {
   const chain = streak(id, anchor);
   const completed = count >= goal;
   const protectedFlame = completed && end >= board.today;
-  const current = end >= board.today;
+  const failed = !completed && (end < board.today || settledWeeks.has(week));
+  const runner = failed
+    ? '<span class="pace cry-pace ' + id + '" aria-hidden="true"><span class="sprite cry-sprite ' + id +
+      '"></span><span class="tear tear-left"></span><span class="tear tear-right"></span></span>'
+    : '<span class="sprite pace ' + id + '" aria-hidden="true"></span>';
   const flameTitle = protectedFlame ? '주 4회 달성으로 일요일까지 불꽃이 켜져 있어요' : '연속 기상 성공 ' + chain + '일';
   return '<article class="lane-entry"><div class="lane ' + id + '">' +
     '<div class="profile">' + sprite(id) + '<div><strong>' + name + '</strong><small>오전 ' + time + '</small><span class="flame ' +
     (chain || protectedFlame ? 'lit' : '') + '" title="' + flameTitle + '"><span class="spark" aria-hidden="true">🔥</span>' +
     chain + '일' + (protectedFlame ? '<span aria-label="이번 주 불꽃 보호">🛡️</span>' : '') + '</span></div></div>' +
-    '<div class="track" style="--progress:' + Math.min(100, count * 25) + '%" role="img" aria-label="' + name + ' ' + count + '회 성공, 목표 4회">' +
+    '<div class="track" style="--progress:' + Math.min(100, count * 25) + '%" role="img" aria-label="' + name + ' ' + count +
+    '회 성공, 목표 4회' + (failed ? ', 주간 목표 실패로 우는 중' : '') + '">' +
     '<div class="progress"></div><div class="ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' +
-    '<span class="finish" aria-hidden="true">🏁</span><span class="sprite pace ' + id + '" aria-hidden="true"></span></div>' +
+    '<span class="finish" aria-hidden="true">🏁</span>' + runner + '</div>' +
     '<div class="score"><b>' + count + '</b>/4' +
-    (completed ? '<button type="button" data-celebrate="' + id + '">완주 🎉</button>' : '<small>' + (current ? '진행 중' : '실패') + '</small>') +
+    (completed ? '<button type="button" data-celebrate="' + id + '">완주 🎉</button>' :
+      failed ? '<small class="cry-label"><span aria-hidden="true">엉엉!</span> 실패</small>' : '<small>진행 중</small>') +
     '</div></div><div class="letter-slot" id="letter-' + id + '" hidden></div></article>';
 }
 function renderRanks() {
