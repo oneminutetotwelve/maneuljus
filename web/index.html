@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ff">
+  <meta name="description" content="참여자 A, 참여자 B, 참여자 C의 주간 모닝 레이스">
+  <title>마늘저스 · 아침마을 기상 레이스</title>
+  <link rel="stylesheet" href="/style.css?v=6">
+  <script src="/app.js?v=6" type="module"></script>
+</head>
+<body>
+  <header class="top"><div class="shell head-inner">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">🧄</span> 마늘저스</a>
+    <button type="button" class="button light" id="admin-btn" disabled><span aria-hidden="true">🧄</span> 마늘</button>
+  </div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <span class="eyebrow"><span aria-hidden="true">✿</span> 아침마을 기상 클럽</span>
+        <h1 id="hero-title">마늘저스</h1>
+        <p>이불 밖으로, 결승선 앞으로!</p>
+        <span class="hero-goal">🏁 월–일 중 4번 성공하면 완주</span>
+      </div>
+      <div class="scenery" aria-hidden="true">
+        <div class="sun"></div><div class="cloud one"></div><div class="cloud two"></div>
+        <span class="lawn"></span><span class="meadow"></span><span class="path"></span>
+        <span class="tree">🌳</span><span class="flowers">✿</span><span class="star">✦</span>
+        <span class="sprite hero-runner_a runner_a"></span><span class="sprite hero-runner_b runner_b"></span><span class="sprite hero-runner_c runner_c"></span>
+      </div>
+    </section>
+    <p id="board-state" class="board-state" role="status">기상 기록을 불러오는 중이에요.</p>
+    <div class="layout" id="dashboard" hidden>
+      <section class="card race" aria-labelledby="race-title">
+        <div class="section-head">
+          <div><span class="kicker">WEEKLY RACE</span><h2 id="race-title">이번 주 기상 레이스</h2></div>
+          <div class="week-nav" aria-label="주간 이동">
+            <button type="button" id="prev" aria-label="이전 주">‹</button>
+            <span id="week-label"></span>
+            <button type="button" id="next" aria-label="다음 주">›</button>
+          </div>
+        </div>
+        <div id="lanes" class="lanes"></div>
+        <div class="race-footer"><span>🔥 연속 성공 기록</span><span>🛡️ 주 4회 달성 시 일요일까지 불꽃 유지</span></div>
+        <section class="village" id="village" aria-labelledby="village-title">
+          <div class="village-head">
+            <span class="village-icon" aria-hidden="true">🌱</span>
+            <h2 id="village-title">아침마을 우체통</h2>
+            <button class="button light village-edit" type="button" id="letters-edit" hidden>문구 수정</button>
+          </div>
+          <p class="letter-empty" id="letters"></p>
+        </section>
+      </section>
+      <aside class="right">
+        <section class="card ranks" aria-labelledby="rank-title">
+          <span class="kicker">LEADERBOARD</span><h2 id="rank-title">누적 랭킹 <span aria-hidden="true">🏆</span></h2>
+          <p class="muted">지금까지의 기상 성공 횟수</p>
+          <ol id="ranks" class="rank-list"></ol>
+        </section>
+      </aside>
+      <section class="card penalty-card" aria-labelledby="penalty-title">
+        <div class="section-head penalty-head">
+          <div><h2 id="penalty-title">🪙 벌금과 잔액</h2><p class="muted" id="penalty-period"></p></div>
+          <div class="penalty-controls">
+            <span class="penalty-status" id="penalty-status"></span>
+            <button class="button primary" type="button" id="penalty-settle" hidden></button>
+          </div>
+        </div>
+        <div class="penalty-rules" aria-label="주간 벌금 규칙" id="penalty-rules"></div>
+        <div class="table-wrap"><table id="penalty-table" role="table" aria-label="참여자별 벌금과 잔액"></table></div>
+        <p class="muted penalty-note">11월 29일까지의 누적 벌금을 반영했어요. 11월 30일부터는 마늘이 마감한 주의 벌금이 잔액에서 차감돼요.</p>
+      </section>
+      <section class="card records" aria-labelledby="records-title">
+        <div class="section-head"><div><span class="kicker">WAKE-UP LOG</span><h2 id="records-title">주간 기상 기록</h2></div><p class="muted" id="edit-hint"></p></div>
+        <div class="table-wrap"><table id="calendar"></table></div>
+        <p class="legend"><span>✓ 성공</span><span>× 실패</span><span>· 미기록</span><span>한국 시간 기준</span></p>
+      </section>
+    </div>
+    <footer>🧄 마늘저스 <span>·</span> 오늘도 이불을 이겼다.</footer>
+  </main>
+  <dialog id="login" aria-labelledby="login-title">
+    <form id="login-form">
+      <button class="close" type="button" data-close aria-label="닫기">×</button>
+      <span class="dialog-icon" aria-hidden="true">🧄</span><h2 id="login-title">마늘 로그인</h2>
+      <label for="password">마늘 비밀번호</label>
+      <div class="password-row">
+        <input id="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="256" required>
+        <button id="toggle-password" type="button" class="button light" aria-controls="password" aria-pressed="false">보기</button>
+      </div>
+      <p class="form-note" id="login-error" role="alert"></p>
+      <button type="submit" class="button primary">로그인</button>
+    </form>
+  </dialog>
+  <dialog id="edit" aria-labelledby="edit-title">
+    <div class="dialog-content">
+      <button class="close" type="button" data-close aria-label="닫기">×</button>
+      <span class="dialog-icon" aria-hidden="true">⏰</span><h2 id="edit-title">기상 체크</h2>
+      <p class="muted" id="edit-date"></p>
+      <div class="edit-actions"><button class="button primary" data-status="1">✓ 성공</button><button class="button light" data-status="0">× 실패</button><button class="button light" data-status="">기록 지우기</button></div>
+      <p class="form-note" id="edit-error" role="alert"></p>
+    </div>
+  </dialog>
+  <dialog id="penalty-close" aria-labelledby="penalty-close-title">
+    <form id="penalty-close-form">
+      <button class="close" type="button" data-close aria-label="닫기">×</button>
+      <h2 id="penalty-close-title"></h2>
+      <p class="muted" id="penalty-close-info"></p>
+      <ul class="penalty-confirm-list" id="penalty-close-amounts"></ul>
+      <p class="form-note" id="penalty-close-error" role="alert"></p>
+      <button type="submit" class="button primary" id="penalty-close-confirm"></button>
+    </form>
+  </dialog>
+  <dialog id="penalty-adjust" aria-labelledby="penalty-adjust-title">
+    <form id="penalty-adjust-form">
+      <button class="close" type="button" data-close aria-label="닫기">×</button>
+      <h2 id="penalty-adjust-title"></h2>
+      <p class="muted" id="penalty-adjust-info"></p>
+      <label for="penalty-amount">적용할 벌금 (원)</label>
+      <input id="penalty-amount" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" required>
+      <p class="form-note" id="penalty-adjust-error" role="alert"></p>
+      <div class="edit-actions">
+        <button type="submit" class="button primary" value="save">저장</button>
+        <button type="submit" class="button light" value="reset" id="penalty-adjust-reset" formnovalidate>자동 금액으로 되돌리기</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="letters-dialog" aria-labelledby="letters-dialog-title">
+    <form id="letters-form">
+      <button class="close" type="button" data-close aria-label="닫기">×</button>
+      <h2 id="letters-dialog-title">우체통 문구 수정</h2>
+      <label for="letter-target">수정할 문구</label>
+      <select id="letter-target">
+        <option value="default">공통 응원 문구</option>
+        <option value="runner_a">참여자 A에게</option>
+        <option value="runner_b">참여자 B에게</option>
+        <option value="runner_c">참여자 C에게</option>
+        <option value="idle">응원 편지가 없을 때 안내</option>
+      </select>
+      <label for="letter-text">메시지</label>
+      <textarea id="letter-text" rows="4" maxlength="400" aria-describedby="letter-help"></textarea>
+      <p class="muted" id="letter-help"></p>
+      <div class="letter-tools" id="letter-tools">
+        <button class="button light" type="button" data-letter-token="{남은날}">남은 날 넣기</button>
+        <button class="button light" type="button" data-letter-token="{필요횟수}">필요 횟수 넣기</button>
+      </div>
+      <p class="form-note" id="letter-error" role="alert"></p>
+      <button type="submit" class="button primary" id="letter-save">저장</button>
+    </form>
+  </dialog>
+  <dialog id="celebrate" class="celebrate" aria-labelledby="celebrate-title">
+    <div class="dialog-content">
+      <button class="close" type="button" data-close aria-label="닫기">×</button>
+      <div class="confetti" aria-hidden="true">✦ ❋ ✧ ✿ ✦</div>
+      <div id="winner" class="sprite winner" aria-hidden="true"></div>
+      <h2 id="celebrate-title"></h2><p id="celebrate-message"></p>
+      <button type="button" class="button primary" data-close>뿌듯함 챙기기 💛</button>
+    </div>
+  </dialog>
+</body>
+</html>
