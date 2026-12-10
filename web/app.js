@@ -1,6 +1,6 @@
 const people = [
-  { id: 'runner_a', name: '참여자 A', time: '08:30', priorPenalty: 0, openingBalance: 100000, message: '만두 4알 출석! 오늘의 뿌듯함은 쪄서 두 배예요.' },
-  { id: 'runner_b', name: '참여자 B', time: '10:00', priorPenalty: 0, openingBalance: 100000, message: '노란 운동화로 4번이나 출근한 라쿤! 이불은 오늘도 졌어요.' },
+  { id: 'runner_a', name: '참여자 A', time: '08:30', priorPenalty: 0, openingBalance: 100000, message: '만두 4판 출석! 오늘의 뿌듯함은 두배로 맛있어요' },
+  { id: 'runner_b', name: '참여자 B', time: '10:00', priorPenalty: 0, openingBalance: 100000, message: '기상 4회 완주! Ain’t no thing like me, except me!' },
   { id: 'runner_c', name: '참여자 C', time: '11:00', priorPenalty: 0, openingBalance: 100000, message: '기상 4회 성공! 아침마을 결승선에서 엉덩이 춤 한 판!' },
 ];
 const goal = 4;
